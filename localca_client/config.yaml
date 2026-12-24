@@ -1,0 +1,57 @@
+name: LocalCA Client
+version: "0.1.0"
+slug: localca_client
+description: >-
+  Conecta LocalCA de tus routers ASUS con Home Assistant: descarga la CA raíz,
+  emite el certificado de servidor y el cliente (.p12), los coloca en /ssl y
+  prepara el mTLS. Elige 1 o los 2 routers.
+url: https://github.com/DIAZGZA/ha_addon_localca_client
+arch:
+  - aarch64
+  - amd64
+  - armv7
+  - armhf
+  - i386
+init: false
+startup: application
+boot: manual
+hassio_api: true
+homeassistant_api: false
+map:
+  - ssl:rw
+  - share:rw
+  - homeassistant_config:rw
+options:
+  routers:
+    - name: Mi router
+      host: 192.168.1.1
+      ssh_port: 222
+      username: ADMIN
+      password: ""
+      localca_path: /jffs/scripts/LocalCA
+      enabled: true
+  ha_cert_cn: homeassistant
+  ha_cert_sans: ""
+  client_cn: ha-client
+  deploy_ca: true
+  deploy_server_cert: true
+  issue_client_p12: true
+  write_ha_config: false
+  log_level: info
+schema:
+  routers:
+    - name: str
+      host: str
+      ssh_port: port
+      username: str
+      password: password
+      localca_path: str
+      enabled: bool
+  ha_cert_cn: str
+  ha_cert_sans: str?
+  client_cn: str
+  deploy_ca: bool
+  deploy_server_cert: bool
+  issue_client_p12: bool
+  write_ha_config: bool
+  log_level: list(trace|debug|info|notice|warning|error|fatal)
